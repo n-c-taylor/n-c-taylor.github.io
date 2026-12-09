@@ -48,8 +48,7 @@ website:
 format:
   html:
     theme:
-      light: [theme-base.scss, theme-light.scss]
-      dark: [theme-base.scss, theme-dark.scss]
-    css: styles.css
+      dark: [theme-base.scss, theme-dark.scss, styles.scss]
+      light: [theme-base.scss, theme-light.scss, styles.scss]
     include-in-header: _includes/icons.html
     include-after-body: _includes/site-scripts.html

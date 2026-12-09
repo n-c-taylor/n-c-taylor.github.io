@@ -15,21 +15,24 @@ built with Quarto and hosted on GitHub Pages at https://n-c-taylor.github.io.
 
 - `cd docs && python3 -m http.server 8765`, then
   `firefox --headless --no-remote --profile <fresh dir> --window-size W,H --screenshot out.png http://localhost:8765/page.html`
-  (fresh profile after CSS changes; Firefox caches styles.css).
+  (fresh profile per run).
 - Headless shots run before async JS (PDF.js CV, GitHub version fetch) and show no
   scrollbars: check those and sideways overflow in the browser pane.
-- Dark mode: copy `docs/` and inject `localStorage.setItem("quarto-color-scheme","alternate")` in `<head>`.
+- Light mode: copy `docs/` and inject `localStorage.setItem("quarto-color-scheme","alternate")` in `<head>`.
 
 ## Design
 
-- Light by default (white), dark navy toggle. Accent = logo royal blue `#1240A4`
-  (`#7FA3F5` text / `#3A64CC` fills in dark). Subtle style: flat cards, border-color
+- Dark navy by default, white light theme via the toggle. Accent = logo royal blue
+  `#1240A4` in light; `#7FA3F5` text / `#3A64CC` fills in dark. Subtle style: flat cards, border-color
   hover only, no glows, lifts, or gradients.
-- `theme-base.scss` (fonts, shared Bootstrap vars) is layered under `theme-light.scss`
-  / `theme-dark.scss`, which hold colors and the CSS tokens (`--bg`, `--surface`,
+- Each theme is `[theme-base.scss, theme-<mode>.scss, styles.scss]` (dark listed first =
+  default). `theme-base.scss`: fonts and shared Bootstrap vars. `theme-dark/light.scss`:
+  colors and the CSS tokens (`--bg`, `--surface`,
   `--border`, `--text`, `--heading`, `--muted`, `--accent`, `--accent-rgb`,
   `--accent-fill`, `--accent-fill-text`, `--accent-tint`, `--btn-secondary[-hover]`).
-- `styles.css` uses tokens only. Components: `.btn-accent`, `.btn-ghost`, `.btn-sm`,
+- `styles.scss` (`scss:rules` only) holds all components and uses tokens only. It is
+  compiled into the hashed bootstrap bundles, so browsers never serve a stale copy;
+  don't move it back to a plain `css:` file (GitHub Pages caches those for 10 min). Components: `.btn-accent`, `.btn-ghost`, `.btn-sm`,
   `.pill`, `.pill-neutral`, `.pill-row`, hero, `.stat-strip`, `.news-list`, `.cv-entry`
   (+ `.entry-list`, `.timeline`), `.role-card`, publications (`.pub-filters`,
   `.citation-card`), `.software-card`, CV viewer.
