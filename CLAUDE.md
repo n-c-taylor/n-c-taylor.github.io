@@ -71,5 +71,19 @@ Escape every field with the template's `esc`.
 ## Conventions
 
 - Don't invent the user's content (research claims, teaching philosophy, quotes, dates):
-  ask first. No commented-out placeholder sections; git history has the old ones.
+  ask first.
 - Prefer existing components and tokens over new one-off styles.
+
+## Keep it lean
+
+The site was debloated in Dec 2026; these rules keep it that way.
+
+- Delete as you go: removing something from a page also removes its CSS, template
+  code, YAML fields, scripts, and image files in the same change. Nothing unused stays.
+- Add a section or page only when its real content exists. No commented-out stubs or
+  empty pages; git history keeps old versions.
+- Size features to the content that exists now (4 papers, 1 package), not to a future
+  site. No machinery for hypothetical items.
+- Each piece of information lives on one page; other pages link to it rather than repeat it.
+- Before finishing a change, grep for classes, files, and fields it orphaned, and
+  suggest `/simplify` after larger changes.
