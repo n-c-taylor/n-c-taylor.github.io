@@ -1,35 +1,23 @@
 <%
-  // Project cards for software.yml. Built as one string and printed raw
-  // (equals-sign tag) so Quarto does not treat indentation as Markdown.
+  // Project cards for software.yml.
   const esc = (s) => String(s ?? "")
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   let html = '<div class="software-list">';
   for (const item of items) {
     html += '<article class="software-card" id="' + esc(item.id) + '">';
-    if (item.logo) {
-      html += '<div class="software-logo"><img src="' + esc(item.logo) + '" alt="' + esc(item.name) + ' logo" loading="lazy"></div>';
-    }
-    html += '<div class="software-body">';
-    html += '<div class="pill-row software-pills">';
+    if (item.logo) html += '<img class="software-logo" src="' + esc(item.logo) + '" alt="' + esc(item.name) + ' logo" loading="lazy">';
+    html += '<div><div class="pill-row">';
     if (item.language) html += '<span class="pill"><i class="bi bi-code-slash"></i> ' + esc(item.language) + '</span>';
     if (item.version || item.github) {
-      html += '<span class="pill pill-neutral"' + (item.github ? ' data-gh-version="' + esc(item.github) + '"' : '') + '>' + esc(item.version || "") + '</span>';
+      html += '<span class="pill pill-neutral"' + (item.github ? ' data-gh-version="' + esc(item.github) + '"' : '') + '>' + esc(item.version) + '</span>';
     }
-    if (item.status) html += '<span class="pill pill-neutral">' + esc(item.status) + '</span>';
-    html += '</div>';
     // A div (not h2) so Quarto doesn't attach a self-link anchor to the title
-    html += '<div class="software-name" role="heading" aria-level="2">' + esc(item.name) + '</div>';
+    html += '</div><div class="software-name" role="heading" aria-level="2">' + esc(item.name) + '</div>';
     if (item.tagline) html += '<p class="software-tagline">' + esc(item.tagline) + '</p>';
-    if (item.install) {
-      html += '<div class="install-box"><code>' + esc(item.install) + '</code>';
-      html += '<button type="button" class="copy-btn" data-copy="' + esc(item.install) + '" aria-label="Copy install command"><i class="bi bi-clipboard"></i><span>Copy</span></button></div>';
-    }
-    html += '<div class="software-links">';
+    html += '<div class="pill-row">';
     if (item.repo) html += '<a class="btn-accent" href="' + esc(item.repo) + '"><i class="bi bi-github"></i> GitHub</a>';
-    if (item.site) html += '<a class="btn-ghost" href="' + esc(item.site) + '"><i class="bi bi-globe2"></i> Documentation</a>';
-    if (item.docs) html += '<a class="btn-ghost" href="' + esc(item.docs) + '"><i class="bi bi-book"></i> ' + esc(item["docs-label"] || "Docs") + '</a>';
-    html += '</div>';
-    html += '</div></article>';
+    if (item.site) html += '<a class="btn-ghost" href="' + esc(item.site) + '"><i class="bi bi-book"></i> Documentation</a>';
+    html += '</div></div></article>';
   }
   html += '</div>';
 %>

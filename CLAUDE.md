@@ -5,87 +5,68 @@ built with Quarto and hosted on GitHub Pages at https://n-c-taylor.github.io.
 
 ## Build and publish
 
-- Quarto is not on PATH. Use RStudio's bundled binary:
-  `/usr/lib/rstudio/resources/app/bin/quarto/bin/quarto render` (full site) or
-  `... render <file>.qmd` (one page).
-- Output goes to `docs/` (GitHub Pages serves `main` /docs). Commit sources **and**
-  the re-rendered `docs/` together.
-- The user commits and pushes via GitHub Desktop. Don't commit or push; when
-  asked, provide a commit summary + description instead, and list new files that
-  must be ticked.
-- R is installed (knitr, gstat, fastkcv, pkgdown available). No node/pip; Python 3
-  with PIL is available. Headless Firefox is available for screenshots.
+- `quarto render` (full site) or `quarto render <file>.qmd`. Output goes to `docs/`
+  (GitHub Pages serves `main` /docs); commit sources and re-rendered `docs/` together.
+- The user commits and pushes via GitHub Desktop. Don't commit or push; when asked,
+  give a commit summary + description and list new files that must be ticked.
+- Python 3 with PIL (no numpy) and headless Firefox are available. No node/pip.
 
 ## Visual checks
 
-- Serve locally: `cd docs && python3 -m http.server 8765`, then
-  `firefox --headless --no-remote --profile <fresh dir> --window-size W,H --screenshot out.png http://localhost:8765/page.html`.
-  Use a fresh profile dir after CSS changes (Firefox caches styles.css).
-- Headless screenshots run before async JS finishes (PDF.js CV, GitHub version
-  fetch) and show no scrollbars, so check those and sideways overflow
-  (`scrollWidth - clientWidth`) on the live site in the browser pane after a push.
-- Light mode: copy `docs/` and inject
-  `localStorage.setItem("quarto-color-scheme","default")` in `<head>`.
+- `cd docs && python3 -m http.server 8765`, then
+  `firefox --headless --no-remote --profile <fresh dir> --window-size W,H --screenshot out.png http://localhost:8765/page.html`
+  (fresh profile after CSS changes; Firefox caches styles.css).
+- Headless shots run before async JS (PDF.js CV, GitHub version fetch) and show no
+  scrollbars: check those and sideways overflow in the browser pane.
+- Dark mode: copy `docs/` and inject `localStorage.setItem("quarto-color-scheme","alternate")` in `<head>`.
 
-## Design system
+## Design
 
-- Dark navy/teal theme, dark by default with a light toggle.
-  `theme-dark.scss` / `theme-light.scss` set Bootstrap variables and the CSS
-  tokens (`--bg`, `--surface`, `--border`, `--text`, `--heading`, `--muted`,
-  `--accent`, `--accent-rgb`, `--accent-fill`, `--accent-tint`, ...).
-- `styles.css` holds all shared components and must use tokens only (no hard-coded
-  theme colors): `.pill`, `.pill-neutral`, `.btn-accent`, `.btn-ghost`,
-  `.feature-card`, `.card-grid`, `.icon-box`, `.stat-strip`/`.stat`,
-  `.section-head` + `.eyebrow`, `.timeline`, `.cv-entry`, `.teaser-card`,
-  `.role-card`, `.award-card`, `.course-tile`, `.quote-card`, `.citation-card`,
-  `.software-card`, `.news-list`.
-- Fonts: Bricolage Grotesque (headings) + Geist (body), from Google Fonts.
-- Navbar: page links centered at >=1100px; the CV link is styled as the filled
-  teal button via `.nav-link[href$="cv.html"]`.
-- `#quarto-content { overflow-x: clip }` stops the home hero glow from causing
-  sideways scroll; keep it.
+- Light by default (white), dark navy toggle. Accent = logo royal blue `#1240A4`
+  (`#7FA3F5` text / `#3A64CC` fills in dark). Subtle style: flat cards, border-color
+  hover only, no glows, lifts, or gradients.
+- `theme-base.scss` (fonts, shared Bootstrap vars) is layered under `theme-light.scss`
+  / `theme-dark.scss`, which hold colors and the CSS tokens (`--bg`, `--surface`,
+  `--border`, `--text`, `--heading`, `--muted`, `--accent`, `--accent-rgb`,
+  `--accent-fill`, `--accent-fill-text`, `--accent-tint`, `--btn-secondary[-hover]`).
+- `styles.css` uses tokens only. Components: `.btn-accent`, `.btn-ghost`, `.btn-sm`,
+  `.pill`, `.pill-neutral`, `.pill-row`, hero, `.stat-strip`, `.news-list`, `.cv-entry`
+  (+ `.entry-list`, `.timeline`), `.role-card`, publications (`.pub-filters`,
+  `.citation-card`), `.software-card`, CV viewer.
+- Fonts: Source Serif 4 (headings) + Source Sans 3 (body), Google Fonts.
+- Navbar: all links right-aligned; CV link is the filled button via
+  `.nav-link[href$="cv.html"]`. Site search is off.
 
-## Content and data files
+## Pages and data
 
-- `index.qmd`: home. Hero is two-column (text left, photo card right) and the
-  page draws its own `<h1>`; Quarto's title block is hidden via `body-classes: home-page`.
-  News listing comes from `news.yml` (`_news.ejs`, newest 5).
-- `teaching.qmd`: stats, award cards, course tiles, role cards. "How I teach" and
-  "Student feedback" are built but commented out until the user supplies text.
-- `publications-conferences.qmd` + `.yml` + `_citation.ejs`: one listing with
-  All/Papers/Talks filter chips, thumbnails (`thumb`, `thumb-fit: contain` for
-  logos), Copy BibTeX (generated from YAML fields). Item fields are documented at
-  the top of the YAML.
-- `software.qmd` + `software.yml` + `_software.ejs`: project cards. `github:` makes
-  the version pill read live from the repo's DESCRIPTION; `site:` adds a
-  Documentation button. fastkcv docs: https://n-c-taylor.github.io/fastkcv/ (pkgdown,
-  separate repo).
-- `cv.qmd`: renders `files/cv.pdf` in-page with PDF.js (cdnjs, pinned 3.11.174).
-  Update the CV by replacing `files/cv.pdf`.
-- `research.qmd`: `draft: true`, intentionally hidden. Don't link to it (no
-  `project:` links to research.qmd) until the user publishes it.
-- `_includes/site-scripts.html`: copy-to-clipboard for `.copy-btn[data-copy]` and
-  the GitHub version fetch. `_includes/icons.html`: PNG/apple-touch favicons.
+- `index.qmd`: hero (draws its own `<h1>`; title block hidden via `body-classes: home-page`),
+  stat strip, About, Recent news (`news.yml` + `_news.ejs`, newest 5), Education timeline.
+- `teaching.qmd`: Awards (`.entry-list`), Experience (`.role-card`).
+- `publications-conferences.qmd` + `.yml` + `_citation.ejs`: All/Papers/Talks filter,
+  thumbnails (`thumb`, `thumb-fit: contain` for logos), optional link buttons. Fields
+  documented at the top of the YAML.
+- `software.qmd` + `software.yml` + `_software.ejs`: `github:` makes the version pill read
+  live from the repo's DESCRIPTION (`_includes/site-scripts.html`); `site:` adds the
+  Documentation button (fastkcv: https://n-c-taylor.github.io/fastkcv/).
+- `cv.qmd`: renders `files/cv.pdf` with PDF.js (cdnjs, pinned 3.11.174). Update the CV by
+  replacing `files/cv.pdf`.
 
 ## EJS listing templates
 
-Build one HTML string and print it raw with `<%= html %>` (in Quarto, `<%=` is raw
-and `<%-` escapes, the reverse of standard EJS), so Pandoc doesn't reinterpret
-indentation as Markdown. Escape every field with the template's `esc`/`escapeHtml`.
-Pandoc re-serializes attributes, so `&#10;` in attributes becomes real newlines
-(fine for `data-copy`).
+Build one HTML string and print it with `<%= html %>` (in Quarto `<%=` is raw and `<%-`
+escapes, the reverse of standard EJS) so Pandoc doesn't treat indentation as Markdown.
+Escape every field with the template's `esc`.
 
-## Logo and favicon
+## Logo and favicons
 
-- `images/nct-logo.svg`: interlocked NCT monogram (Bricolage Grotesque 800, teal C
-  in front, navy rounded tile), stored as outlined paths with no font dependency.
-  It is both the favicon and the navbar logo.
-- PNG fallbacks in `images/icons/` and the root `favicon.ico` were generated from it
-  (headless Firefox render at 512px, then PIL masking and resizing). Regenerate them if the logo
-  changes. Rename the SVG when it changes so browsers drop their cached favicon.
+- Source: `images/source/nct-logo.jpeg` (not deployed). Derived with PIL: cropped,
+  transparent `images/nct-logo.png` (light) and `images/nct-logo-dark.png` (white
+  letters; navbar `logo: {light, dark}` in `_quarto.yml`),
+  plus favicons on a white rounded tile: `images/icons/favicon-16/32.png`,
+  `apple-touch-icon.png`, root `favicon.ico`. Regenerate all of them if the logo changes.
 
 ## Conventions
 
-- Don't invent the user's content (research claims, teaching philosophy, quotes,
-  dates): ask, or leave clearly marked placeholders commented out.
+- Don't invent the user's content (research claims, teaching philosophy, quotes, dates):
+  ask first. No commented-out placeholder sections; git history has the old ones.
 - Prefer existing components and tokens over new one-off styles.

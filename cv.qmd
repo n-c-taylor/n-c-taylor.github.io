@@ -1,12 +1,9 @@
 ---
-editor: source
 title: "Curriculum Vitae"
 toc: false
 ---
 
-::: {.cv-viewer-wrap}
-
-::: {.pill-row .cv-toolbar}
+::: {.pill-row}
 [<i class="bi bi-download"></i> Download PDF](files/cv.pdf){.btn-accent download="Nicholas-C-Taylor-CV.pdf"}
 [<i class="bi bi-box-arrow-up-right"></i> Open in new tab](files/cv.pdf){.btn-ghost target="_blank" rel="noopener"}
 :::
@@ -17,8 +14,6 @@ toc: false
 </div>
 <noscript><p>Your browser has JavaScript turned off. <a href="files/cv.pdf">Open the CV as a PDF</a>.</p></noscript>
 
-<!-- PDF.js renders the PDF as page images inside this page, so it looks the
-     same in every browser and never hands off to a PDF plug-in or download. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (function () {
@@ -100,5 +95,3 @@ toc: false
 })();
 </script>
 ```
-
-:::

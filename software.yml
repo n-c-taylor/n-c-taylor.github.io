@@ -1,10 +1,6 @@
-# Software projects shown on software.qmd (rendered by _software.ejs).
-# Fields: id, name, tagline, logo, language, version, status, install,
-# repo, site (package website, e.g. pkgdown), docs, docs-label,
-# github (owner/repo).
-# If "github" is set and the repo is an R package, the version pill is read
-# live from the DESCRIPTION file on GitHub when the page loads ("version"
-# is only the fallback shown if GitHub can't be reached).
+# Rendered by _software.ejs. Fields: id, name, tagline, logo, language,
+# version (fallback), github (owner/repo; the version pill is then read live
+# from the repo's DESCRIPTION), date (sorting), repo, site (docs website).
 
 - id: fastkcv
   name: "fastkcv"
@@ -13,10 +9,6 @@
   language: "R / C++"
   version: "v0.1.0"
   github: n-c-taylor/fastkcv
-  status: "Released Nov 2026"
   date: 2026-11-21
-  install: 'pak::pkg_install("n-c-taylor/fastkcv")'
   repo: https://github.com/n-c-taylor/fastkcv
   site: https://n-c-taylor.github.io/fastkcv/
-  docs: https://n-c-taylor.github.io/fastkcv/articles/fastkcv.html
-  docs-label: "Vignette"

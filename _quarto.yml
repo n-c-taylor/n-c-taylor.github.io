@@ -5,36 +5,28 @@ project:
     - files/
     - favicon.ico
 
-execute:
-  freeze: auto
-
 website:
   title: "Nicholas C. Taylor"
   description: "PhD candidate in Statistics at Baylor University working on spatial and spatiotemporal statistics, predictive model validation, and satellite remote sensing for water resources."
   site-url: "https://n-c-taylor.github.io"
   image: images/profile.jpg
-  favicon: images/nct-logo.svg
+  favicon: images/icons/favicon-32.png
   open-graph: true
+  search: false
   navbar:
-    logo: images/nct-logo.svg
+    logo:
+      light: images/nct-logo.png
+      dark: images/nct-logo-dark.png
     logo-alt: "NCT logo"
-    # Page links are centered on desktop (see .navbar-nav in styles.css);
-    # CV and GitHub sit on the right.
-    left:
+    right:
       - href: index.qmd
         text: About
       - href: teaching.qmd
         text: Teaching
-      # - href: research.qmd
-      #   text: Research
       - href: publications-conferences.qmd
         text: Publications
       - href: software.qmd
         text: Software
-      - href: blog.qmd
-        text: Blog
-    right:
-      # The CV link is styled as the filled accent button (see styles.css)
       - text: CV
         href: cv.qmd
       - icon: github
@@ -55,11 +47,9 @@ website:
 
 format:
   html:
-    # Dark is listed first, so it is the default; the navbar toggle switches to light.
     theme:
-      dark: theme-dark.scss
-      light: theme-light.scss
+      light: [theme-base.scss, theme-light.scss]
+      dark: [theme-base.scss, theme-dark.scss]
     css: styles.css
     include-in-header: _includes/icons.html
     include-after-body: _includes/site-scripts.html
-    respect-user-color-scheme: false

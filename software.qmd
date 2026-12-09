@@ -1,7 +1,5 @@
 ---
-editor: source
 title: "Software"
-subtitle: "Open-source tools from my research"
 listing:
   id: software
   contents: software.yml

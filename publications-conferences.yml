@@ -1,31 +1,19 @@
-# Fields used by _citation.ejs:
-#   title, author, date, type ("Publication" or "Presentation"), venue
-#   award    optional, shows a trophy pill
-#   status   optional, overrides the automatic status pill
-#   thumb    optional image path (e.g. images/pubs/turbidity.png); icon tile if absent
-#   thumb-fit  "contain" for logos (shown whole on a white tile); default fills the tile
-#   project  optional link to the related project, e.g. software.qmd#fastkcv
-#            (do not link research.qmd until that page is published)
-#   pdf, slides, code, doi   optional link buttons
-# Uncomment and fill in link fields as they become available.
+# Rendered by _citation.ejs. Fields: title, author, date, type ("Publication" or
+# "Presentation"), venue. Optional: status (overrides the automatic pill),
+# award, thumb (image path), thumb-fit ("contain" for logos), project, pdf,
+# slides, code, doi (each link field adds a button).
 
 - title: "Predicting in-lake turbidity using satellite data: Creating boat paths to compare cross-validation strategies"
   author: "Taylor, N. C., Macleod, M. S., Powers, S. M., and Hering, A. S."
   date: 2026-01
   type: "Publication"
   venue: "In preparation"
-  # pdf: files/papers/turbidity-cv.pdf
-  # code: https://github.com/n-c-taylor/REPO
-  # doi: https://doi.org/XXXX
 
 - title: "Simultaneous mean and sparse covariance monitoring via maximum likelihood estimation with positive-definite thresholding"
   author: "Weix, D., Taylor, N. C., Kim, R., Cath, T. Y., and Hering, A. S."
   date: 2026-01
   type: "Publication"
   venue: "Quality Engineering (in revision)"
-  # pdf: files/papers/mean-cov-monitoring.pdf
-  # code: https://github.com/n-c-taylor/REPO
-  # doi: https://doi.org/XXXX
 
 - title: "Predicting in-lake turbidity using satellite data: A comparison of spatial models"
   author: "Taylor, N. C., and Hering, A. S."
@@ -34,7 +22,6 @@
   venue: "UCOWR/NIWR Annual Water Resources Conference, San Antonio, TX"
   thumb: images/pubs/ucowr.png
   thumb-fit: contain
-  # slides: files/slides/ucowr-2026.pdf
 
 - title: "Bootstrap-based error rate estimators for the linear discriminant function"
   author: "Taylor, N. C., and Chen, P."
@@ -42,4 +29,3 @@
   type: "Presentation"
   venue: "Annual Meeting of the Texas Section of the MAA (virtual)"
   award: "Best Presentation in Applied Mathematics, Probability and Statistics"
-  # slides: files/slides/maa-2021.pdf

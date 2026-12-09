@@ -1,7 +1,5 @@
 ---
-editor: source
 title: "Publications & Conferences"
-subtitle: "Papers and talks on spatial statistics, model validation, and water resources"
 listing:
   id: publications
   contents: publications-conferences.yml
@@ -9,14 +7,11 @@ listing:
   sort: "date desc"
   sort-ui: false
   filter-ui: false
-  date-format: "YYYY"
 ---
 
-::: {.pill-row .page-links}
+::: {.pill-row}
 [<i class="bi bi-github"></i> GitHub](https://github.com/n-c-taylor){.btn-ghost}
 [<i class="bi bi-file-earmark-person"></i> Full CV](cv.qmd){.btn-ghost}
-<!-- [<i class="bi bi-mortarboard"></i> Google Scholar](https://scholar.google.com/citations?user=XXXX){.btn-ghost} -->
-<!-- [<i class="bi bi-person-badge"></i> ORCID](https://orcid.org/0000-0000-0000-0000){.btn-ghost} -->
 :::
 
 ::: {#publications}
