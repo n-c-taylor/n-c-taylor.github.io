@@ -7,7 +7,6 @@ project:
 
 website:
   title: "Nicholas C. Taylor"
-  description: "PhD candidate in Statistics at Baylor University working on spatial and spatiotemporal statistics, predictive model validation, and satellite remote sensing for water resources."
   site-url: "https://n-c-taylor.github.io"
   image: images/profile.jpg
   favicon: images/icons/favicon-32.png

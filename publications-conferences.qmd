@@ -9,10 +9,5 @@ listing:
   filter-ui: false
 ---
 
-::: {.pill-row}
-[<i class="bi bi-github"></i> GitHub](https://github.com/n-c-taylor){.btn-ghost}
-[<i class="bi bi-file-earmark-person"></i> Full CV](cv.qmd){.btn-ghost}
-:::
-
 ::: {#publications}
 :::

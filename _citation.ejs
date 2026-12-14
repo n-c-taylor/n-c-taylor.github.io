@@ -37,10 +37,11 @@
       ? '<img src="' + esc(item.thumb) + '" alt="" loading="lazy">'
       : '<i class="bi bi-' + (kind === "talk" ? "easel" : "file-earmark-text") + '"></i>';
     html += '</div><div class="citation-body"><div class="pill-row">';
-    html += '<span class="pill">' + esc(statusFor(item)) + '</span><span class="pill pill-neutral">' + year + '</span></div>';
+    const status = statusFor(item);
+    html += '<span class="pill">' + esc(status) + '</span><span class="pill pill-neutral">' + year + '</span></div>';
     html += '<span class="citation-title">' + esc(item.title) + '</span>';
     html += '<span class="citation-authors">' + esc(authors).replace(myName, "<strong>" + myName + "</strong>") + '</span>';
-    if (item.venue) html += '<span class="citation-venue">' + esc(item.venue) + '</span>';
+    if (item.venue && String(item.venue).toLowerCase() !== status.toLowerCase()) html += '<span class="citation-venue">' + esc(item.venue) + '</span>';
     if (item.award) html += '<div class="pill-row"><span class="pill"><i class="bi bi-trophy"></i> ' + esc(item.award) + '</span></div>';
     const links = linkTypes.filter(([k]) => item[k]);
     if (links.length) {

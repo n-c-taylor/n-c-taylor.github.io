@@ -44,8 +44,8 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-165708c801806ff6f5151f4b6e6c3ff2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-82ef0ee098e0faceebcd32fadb4c5700.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8e0cd7a7131a6b2605b8d1e9b78ff363.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-207b9236a36210ba4d4250ef5c54d978.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -63,7 +63,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <link rel="icon" type="image/png" sizes="16x16" href="./images/icons/favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./images/icons/apple-touch-icon.png">
-<meta name="theme-color" content="#0b1220">
 
 
 <meta property="og:title" content="Curriculum Vitae – Nicholas C. Taylor">
@@ -325,12 +324,12 @@ ul.task-list li input[type="checkbox"] {
 <div class="pill-row">
 <p><a href="files/cv.pdf" class="btn-accent" download="Nicholas-C-Taylor-CV.pdf"><i class="bi bi-download"></i> Download PDF</a> <a href="files/cv.pdf" class="btn-ghost" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> Open in new tab</a></p>
 </div>
+<noscript><p>Your browser has JavaScript turned off. <a href="files/cv.pdf">Open the CV as a PDF</a>.</p></noscript>
 <div id="cv-viewer" class="cv-viewer" aria-live="polite">
   <div class="cv-status" id="cv-status"><i class="bi bi-hourglass-split"></i> Loading CV…</div>
 </div>
-<noscript><p>Your browser has JavaScript turned off. <a href="files/cv.pdf">Open the CV as a PDF</a>.</p></noscript>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous"></script>
 <script>
 (function () {
   var PDF_URL = "files/cv.pdf";
@@ -342,7 +341,6 @@ ul.task-list li input[type="checkbox"] {
     status.innerHTML = 'The CV could not be displayed here. <a href="' + PDF_URL + '">Open the PDF instead</a>.';
   }
   if (!window.pdfjsLib) { fail(); return; }
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
   function renderAll() {
     var width = host.clientWidth;
@@ -398,7 +396,14 @@ ul.task-list li input[type="checkbox"] {
     }).catch(fail);
   }
 
-  pdfjsLib.getDocument(PDF_URL).promise.then(function (doc) {
+  // The worker can't take an integrity attribute, so fetch it with one and
+  // hand PDF.js a local blob URL.
+  fetch("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", {
+    integrity: "sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw=="
+  }).then(function (r) { return r.blob(); }).then(function (b) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(b);
+    return pdfjsLib.getDocument(PDF_URL).promise;
+  }).then(function (doc) {
     pdfDoc = doc;
     renderAll();
     // Re-render when the viewer's width changes, including the first time it
@@ -415,8 +420,8 @@ ul.task-list li input[type="checkbox"] {
 
 </main> <!-- /main -->
 <script>
-/* Software page: replace the fallback version pill with the Version in the
-   repo's DESCRIPTION on GitHub (data-gh-version="owner/repo"). */
+/* Software page: fill the version pill (data-gh-version="owner/repo") from the
+   repo's DESCRIPTION on GitHub; it stays hidden if the fetch fails. */
 document.querySelectorAll("[data-gh-version]").forEach(function (el) {
   fetch("https://raw.githubusercontent.com/" + el.getAttribute("data-gh-version") + "/HEAD/DESCRIPTION", { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })

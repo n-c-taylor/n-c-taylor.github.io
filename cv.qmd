@@ -1,6 +1,5 @@
 ---
 title: "Curriculum Vitae"
-toc: false
 ---
 
 ::: {.pill-row}
@@ -9,12 +8,12 @@ toc: false
 :::
 
 ```{=html}
+<noscript><p>Your browser has JavaScript turned off. <a href="files/cv.pdf">Open the CV as a PDF</a>.</p></noscript>
 <div id="cv-viewer" class="cv-viewer" aria-live="polite">
   <div class="cv-status" id="cv-status"><i class="bi bi-hourglass-split"></i> Loading CV…</div>
 </div>
-<noscript><p>Your browser has JavaScript turned off. <a href="files/cv.pdf">Open the CV as a PDF</a>.</p></noscript>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ==" crossorigin="anonymous"></script>
 <script>
 (function () {
   var PDF_URL = "files/cv.pdf";
@@ -26,7 +25,6 @@ toc: false
     status.innerHTML = 'The CV could not be displayed here. <a href="' + PDF_URL + '">Open the PDF instead</a>.';
   }
   if (!window.pdfjsLib) { fail(); return; }
-  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 
   function renderAll() {
     var width = host.clientWidth;
@@ -82,7 +80,14 @@ toc: false
     }).catch(fail);
   }
 
-  pdfjsLib.getDocument(PDF_URL).promise.then(function (doc) {
+  // The worker can't take an integrity attribute, so fetch it with one and
+  // hand PDF.js a local blob URL.
+  fetch("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js", {
+    integrity: "sha512-BbrZ76UNZq5BhH7LL7pn9A4TKQpQeNCHOo65/akfelcIBbcVvYWOFQKPXIrykE3qZxYjmDX573oa4Ywsc7rpTw=="
+  }).then(function (r) { return r.blob(); }).then(function (b) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(b);
+    return pdfjsLib.getDocument(PDF_URL).promise;
+  }).then(function (doc) {
     pdfDoc = doc;
     renderAll();
     // Re-render when the viewer's width changes, including the first time it

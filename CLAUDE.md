@@ -33,7 +33,7 @@ built with Quarto and hosted on GitHub Pages at https://n-c-taylor.github.io.
 - `styles.scss` (`scss:rules` only) holds all components and uses tokens only. It is
   compiled into the hashed bootstrap bundles, so browsers never serve a stale copy;
   don't move it back to a plain `css:` file (GitHub Pages caches those for 10 min). Components: `.btn-accent`, `.btn-ghost`, `.btn-sm`,
-  `.pill`, `.pill-neutral`, `.pill-row`, hero, `.stat-strip`, `.news-list`, `.cv-entry`
+  `.pill`, `.pill-neutral`, `.pill-row`, hero, `.news-list`, `.cv-entry`
   (+ `.entry-list`, `.timeline`), `.role-card`, publications (`.pub-filters`,
   `.citation-card`), `.software-card`, CV viewer.
 - Fonts: Source Serif 4 (headings) + Source Sans 3 (body), Google Fonts.
@@ -43,7 +43,7 @@ built with Quarto and hosted on GitHub Pages at https://n-c-taylor.github.io.
 ## Pages and data
 
 - `index.qmd`: hero (draws its own `<h1>`; title block hidden via `body-classes: home-page`),
-  stat strip, About, Recent news (`news.yml` + `_news.ejs`, newest 5), Education timeline.
+  About, Recent news (`news.yml` + `_news.ejs`, newest 5), Education timeline.
 - `teaching.qmd`: Awards (`.entry-list`), Experience (`.role-card`).
 - `publications-conferences.qmd` + `.yml` + `_citation.ejs`: All/Papers/Talks filter,
   thumbnails (`thumb`, `thumb-fit: contain` for logos), optional link buttons. Fields
@@ -76,14 +76,10 @@ Escape every field with the template's `esc`.
 
 ## Keep it lean
 
-The site was debloated in Dec 2026; these rules keep it that way.
-
 - Delete as you go: removing something from a page also removes its CSS, template
-  code, YAML fields, scripts, and image files in the same change. Nothing unused stays.
+  code, YAML fields, scripts, and image files in the same change.
 - Add a section or page only when its real content exists. No commented-out stubs or
   empty pages; git history keeps old versions.
-- Size features to the content that exists now (4 papers, 1 package), not to a future
-  site. No machinery for hypothetical items.
 - Each piece of information lives on one page; other pages link to it rather than repeat it.
 - Before finishing a change, grep for classes, files, and fields it orphaned, and
   suggest `/simplify` after larger changes.

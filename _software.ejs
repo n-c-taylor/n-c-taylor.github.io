@@ -8,9 +8,8 @@
     if (item.logo) html += '<img class="software-logo" src="' + esc(item.logo) + '" alt="' + esc(item.name) + ' logo" loading="lazy">';
     html += '<div><div class="pill-row">';
     if (item.language) html += '<span class="pill"><i class="bi bi-code-slash"></i> ' + esc(item.language) + '</span>';
-    if (item.version || item.github) {
-      html += '<span class="pill pill-neutral"' + (item.github ? ' data-gh-version="' + esc(item.github) + '"' : '') + '>' + esc(item.version) + '</span>';
-    }
+    // Empty (hidden) until _includes/site-scripts.html fills in the live version
+    if (item.github) html += '<span class="pill pill-neutral" data-gh-version="' + esc(item.github) + '"></span>';
     // A div (not h2) so Quarto doesn't attach a self-link anchor to the title
     html += '</div><div class="software-name" role="heading" aria-level="2">' + esc(item.name) + '</div>';
     if (item.tagline) html += '<p class="software-tagline">' + esc(item.tagline) + '</p>';

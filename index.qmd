@@ -1,9 +1,8 @@
 ---
 title: "Nicholas C. Taylor"
 body-classes: home-page
-image: images/profile.jpg
+description: "PhD candidate in Statistics at Baylor University working on spatial and spatiotemporal statistics, predictive model validation, and satellite remote sensing for water resources."
 page-layout: full
-toc: false
 listing:
   id: news
   contents: news.yml
@@ -45,21 +44,6 @@ listing:
 :::::
 
 ::::::
-
-::::: {.stat-strip}
-:::: {.stat}
-[2]{.stat-num} [Manuscripts]{.stat-label}
-::::
-:::: {.stat}
-[2]{.stat-num} [Conference talks]{.stat-label}
-::::
-:::: {.stat}
-[3]{.stat-num} [Courses as instructor]{.stat-label}
-::::
-:::: {.stat}
-[2027]{.stat-num} [PhD (expected)]{.stat-label}
-::::
-:::::
 
 ## About
 
