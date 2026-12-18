@@ -7,6 +7,7 @@
     html += '<article class="software-card" id="' + esc(item.id) + '">';
     if (item.logo) html += '<img class="software-logo" src="' + esc(item.logo) + '" alt="' + esc(item.name) + ' logo" loading="lazy">';
     html += '<div><div class="pill-row">';
+    if (item.kind) html += '<span class="pill"><i class="bi bi-palette"></i> ' + esc(item.kind) + '</span>';
     if (item.language) html += '<span class="pill"><i class="bi bi-code-slash"></i> ' + esc(item.language) + '</span>';
     // Empty (hidden) until _includes/site-scripts.html fills in the live version
     if (item.github) html += '<span class="pill pill-neutral" data-gh-version="' + esc(item.github) + '"></span>';

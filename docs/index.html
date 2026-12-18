@@ -410,6 +410,9 @@ window.Quarto = {
 <div id="listing-news" class="quarto-listing quarto-listing-container-custom">
 <ul class="news-list list-unstyled">
 <li class="news-item">
+<span class="news-date">Dec 2026</span><span><a href="./software.html">Released Cobalt for Positron, RStudio’s classic Cobalt theme for Positron and VS Code.</a></span>
+</li>
+<li class="news-item">
 <span class="news-date">Nov 2026</span><span><a href="./software.html">Released fastkcv, an R package for fast, exact cross-validation for kriging.</a></span>
 </li>
 <li class="news-item">
@@ -475,13 +478,12 @@ window.Quarto = {
 </main> <!-- /main -->
 <script>
 /* Software page: fill the version pill (data-gh-version="owner/repo") from the
-   repo's DESCRIPTION on GitHub; it stays hidden if the fetch fails. */
+   repo's latest GitHub release tag; it stays hidden if the fetch fails. */
 document.querySelectorAll("[data-gh-version]").forEach(function (el) {
-  fetch("https://raw.githubusercontent.com/" + el.getAttribute("data-gh-version") + "/HEAD/DESCRIPTION", { cache: "no-cache" })
-    .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
-    .then(function (txt) {
-      var m = txt.match(/^Version:\s*(\S+)/m);
-      if (m) el.textContent = "v" + m[1];
+  fetch("https://api.github.com/repos/" + el.getAttribute("data-gh-version") + "/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (rel) {
+      if (rel.tag_name) el.textContent = "v" + rel.tag_name.replace(/^v/, "");
     })
     .catch(function () {});
 });

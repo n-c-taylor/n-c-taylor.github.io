@@ -1,5 +1,10 @@
 # Home-page news (newest 5 shown). Fields: date (sorting), label (shown), text, optional link.
 
+- date: 2026-12-18
+  label: "Dec 2026"
+  text: "Released Cobalt for Positron, RStudio's classic Cobalt theme for Positron and VS Code."
+  link: software.qmd
+
 - date: 2026-11-21
   label: "Nov 2026"
   text: "Released fastkcv, an R package for fast, exact cross-validation for kriging."

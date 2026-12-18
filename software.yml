@@ -1,6 +1,6 @@
-# Rendered by _software.ejs. Fields: id, name, tagline, logo, language,
-# github (owner/repo; the version pill is read live from the repo's
-# DESCRIPTION), date (sorting), repo, site (docs website).
+# Rendered by _software.ejs in file order. Fields: id, name, tagline, logo,
+# kind (what it is), language, github (owner/repo; the version pill shows the
+# latest GitHub release tag), repo, site (docs website).
 
 - id: fastkcv
   name: "fastkcv"
@@ -8,6 +8,14 @@
   logo: images/software/fastkcv.png
   language: "R / C++"
   github: n-c-taylor/fastkcv
-  date: 2026-11-21
   repo: https://github.com/n-c-taylor/fastkcv
   site: https://n-c-taylor.github.io/fastkcv/
+
+- id: cobalt-for-positron
+  name: "Cobalt for Positron"
+  tagline: "RStudio's classic Cobalt theme, brought to Positron and VS Code. Choose Classic or Enhanced R highlighting, with shaded code chunks in R Markdown and Quarto."
+  logo: images/software/cobalt-for-positron.png
+  kind: "Positron / VS Code theme"
+  language: "JavaScript"
+  github: n-c-taylor/cobalt-for-positron
+  repo: https://github.com/n-c-taylor/cobalt-for-positron

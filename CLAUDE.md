@@ -48,8 +48,8 @@ built with Quarto and hosted on GitHub Pages at https://n-c-taylor.github.io.
 - `publications-conferences.qmd` + `.yml` + `_citation.ejs`: All/Papers/Talks filter,
   thumbnails (`thumb`, `thumb-fit: contain` for logos), optional link buttons. Fields
   documented at the top of the YAML.
-- `software.qmd` + `software.yml` + `_software.ejs`: `github:` makes the version pill read
-  live from the repo's DESCRIPTION (`_includes/site-scripts.html`); `site:` adds the
+- `software.qmd` + `software.yml` + `_software.ejs` (cards in file order): `github:` makes the version pill show
+  the repo's latest GitHub release tag (`_includes/site-scripts.html`); `site:` adds the
   Documentation button (fastkcv: https://n-c-taylor.github.io/fastkcv/).
 - `cv.qmd`: renders `files/cv.pdf` with PDF.js (cdnjs, pinned 3.11.174). Update the CV by
   replacing `files/cv.pdf`.

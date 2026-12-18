@@ -4,7 +4,7 @@ listing:
   id: software
   contents: software.yml
   template: _software.ejs
-  sort: "date desc"
+  sort: false
   sort-ui: false
   filter-ui: false
 ---

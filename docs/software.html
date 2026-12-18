@@ -73,9 +73,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-id','listing-name','listing-tagline','listing-logo','listing-language','listing-github','listing-date','listing-repo','listing-site',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      valueNames: ['listing-id','listing-name','listing-tagline','listing-logo','listing-language','listing-github','listing-repo','listing-site','listing-kind',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-id","listing-name","listing-tagline","listing-logo","listing-language","listing-github","listing-date","listing-repo","listing-site"],
+      searchColumns: ["listing-id","listing-name","listing-tagline","listing-logo","listing-language","listing-github","listing-repo","listing-site","listing-kind"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -395,6 +395,23 @@ Fast, exact cross-validation for global kriging in R. A companion to gstat: same
 </div>
 </div>
 </article>
+<article class="software-card" id="cobalt-for-positron">
+<img class="software-logo" src="images/software/cobalt-for-positron.png" alt="Cobalt for Positron logo" loading="lazy">
+<div>
+<div class="pill-row">
+<span class="pill"><i class="bi bi-palette"></i> Positron / VS Code theme</span><span class="pill"><i class="bi bi-code-slash"></i> JavaScript</span><span class="pill pill-neutral" data-gh-version="n-c-taylor/cobalt-for-positron"></span>
+</div>
+<div class="software-name" role="heading" aria-level="2">
+Cobalt for Positron
+</div>
+<p class="software-tagline">
+RStudio’s classic Cobalt theme, brought to Positron and VS Code. Choose Classic or Enhanced R highlighting, with shaded code chunks in R Markdown and Quarto.
+</p>
+<div class="pill-row">
+<a class="btn-accent" href="https://github.com/n-c-taylor/cobalt-for-positron"><i class="bi bi-github"></i> GitHub</a>
+</div>
+</div>
+</article>
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
@@ -405,13 +422,12 @@ Fast, exact cross-validation for global kriging in R. A companion to gstat: same
 </main> <!-- /main -->
 <script>
 /* Software page: fill the version pill (data-gh-version="owner/repo") from the
-   repo's DESCRIPTION on GitHub; it stays hidden if the fetch fails. */
+   repo's latest GitHub release tag; it stays hidden if the fetch fails. */
 document.querySelectorAll("[data-gh-version]").forEach(function (el) {
-  fetch("https://raw.githubusercontent.com/" + el.getAttribute("data-gh-version") + "/HEAD/DESCRIPTION", { cache: "no-cache" })
-    .then(function (r) { return r.ok ? r.text() : Promise.reject(r.status); })
-    .then(function (txt) {
-      var m = txt.match(/^Version:\s*(\S+)/m);
-      if (m) el.textContent = "v" + m[1];
+  fetch("https://api.github.com/repos/" + el.getAttribute("data-gh-version") + "/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+    .then(function (rel) {
+      if (rel.tag_name) el.textContent = "v" + rel.tag_name.replace(/^v/, "");
     })
     .catch(function () {});
 });
